@@ -149,18 +149,22 @@
       border-color: #ffffff;
     }
 
-    /* Sponsor / Ad Banner */
+    /* Sponsor / Ad Banner + Video */
     .ad-banner {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(232, 232, 236, 0.95));
       color: var(--ink-dark);
       border-radius: 22px;
       padding: 16px 18px;
       margin-bottom: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .ad-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      flex-wrap: wrap;
     }
 
     .ad-tag {
@@ -198,6 +202,22 @@
       cursor: pointer;
       white-space: nowrap;
       font-family: inherit;
+    }
+
+    .ad-video-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #09090b;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .ad-video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     /* Section Headings */
@@ -476,7 +496,6 @@
   <!-- Monochrome Burj Khalifa Backdrop -->
   <div class="burj-backdrop" aria-hidden="true">
     <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice">
-      <!-- Surrounding Dubai Skyline Silhouettes -->
       <rect x="60" y="540" width="85" height="360" fill="#ffffff" opacity="0.22" />
       <rect x="165" y="460" width="75" height="440" fill="#ffffff" opacity="0.28" />
       <rect x="260" y="610" width="95" height="290" fill="#ffffff" opacity="0.18" />
@@ -484,7 +503,6 @@
       <rect x="950" y="565" width="90" height="335" fill="#ffffff" opacity="0.2" />
       <rect x="1060" y="430" width="70" height="470" fill="#ffffff" opacity="0.25" />
 
-      <!-- Burj Khalifa Stepped Spire Silhouette -->
       <polygon points="596,45 604,45 606,155 594,155" fill="#ffffff" opacity="0.9" />
       <polygon points="588,155 612,155 616,250 584,250" fill="#ffffff" opacity="0.78" />
       <polygon points="578,250 622,250 628,370 572,370" fill="#ffffff" opacity="0.68" />
@@ -492,7 +510,6 @@
       <polygon points="546,515 654,515 668,690 532,690" fill="#ffffff" opacity="0.48" />
       <polygon points="522,690 678,690 700,900 500,900" fill="#ffffff" opacity="0.38" />
 
-      <!-- Vertical Architectural Ribs -->
       <line x1="600" y1="45" x2="600" y2="900" stroke="#09090b" stroke-width="2" opacity="0.5" />
       <line x1="585" y1="250" x2="560" y2="900" stroke="#09090b" stroke-width="1.5" opacity="0.35" />
       <line x1="615" y1="250" x2="640" y2="900" stroke="#09090b" stroke-width="1.5" opacity="0.35" />
@@ -516,14 +533,25 @@
       </div>
     </header>
 
-    <!-- Sponsored Banner -->
+    <!-- Sponsored Banner with Emirates YouTube Video -->
     <section class="ad-banner">
-      <div>
-        <span class="ad-tag" id="adBadge">SPONSORED</span>
-        <div class="ad-title" id="adTitle">አዲስ አበባ – ዱባይ ፈጣን ካርጎ እና ቪዛ አገልግሎት</div>
-        <div class="ad-desc" id="adDesc">ለሻንጣ ነጋዴዎች ታማኝ የጭነት መላኪያ እና የ30 ቀን ቪዛ ማመቻቸት (ቦታ ለማስያዝ ይጫኑ)</div>
+      <div class="ad-top-row">
+        <div>
+          <span class="ad-tag" id="adBadge">SPONSORED • EMIRATES</span>
+          <div class="ad-title" id="adTitle">Welcome to the Next Era of Emirates — Dubai Flight Guide</div>
+          <div class="ad-desc" id="adDesc">ለሻንጣ ነጋዴዎች ወደ ዱባይ የበረራ መረጃ፣ ካርጎ እና የ30 ቀን ቪዛ አገልግሎት</div>
+        </div>
+        <button class="ad-cta" id="adCta" onclick="switchView('travel')">ዝርዝር እይ</button>
       </div>
-      <button class="ad-cta" id="adCta" onclick="switchView('travel')">ዝርዝር እይ</button>
+      <div class="ad-video-box" id="adVideoContainer">
+        <iframe
+          id="adVideoFrame"
+          src="https://www.youtube.com/embed/PTOAoH_MMwY?autoplay=1&mute=1&loop=1&playlist=PTOAoH_MMwY&rel=0"
+          title="Emirates Sponsored Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
     </section>
 
     <!-- VIEW 1: HOME / OVERVIEW -->
@@ -668,6 +696,10 @@
         <div class="field-group" style="margin-top:8px;">
           <label for="newAdDesc">የማስታወቂያ መግለጫ</label>
           <input type="text" id="newAdDesc" placeholder="የድርጅቱ አጭር መልዕክት ወይም ስልክ..." />
+        </div>
+        <div class="field-group" style="margin-top:8px;">
+          <label for="newAdVideo">የYouTube ቪዲዮ ሊንክ ወይም ID (YouTube URL / ID)</label>
+          <input type="text" id="newAdVideo" placeholder="https://youtu.be/PTOAoH_MMwY ወይም PTOAoH_MMwY" />
         </div>
         <div style="margin-top:10px;">
           <button class="ad-cta" onclick="updateSponsorAd()">ማስታወቂያ አዘምን</button>
@@ -844,11 +876,34 @@
       alert('አዲሱ ሱቅ በተሳካ ሁኔታ ተጨምሯል!');
     }
 
+    function extractYouTubeId(input) {
+      if (!input) return '';
+      const trimmed = input.trim();
+      const match = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      if (match) return match[1];
+      if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      return '';
+    }
+
     function updateSponsorAd() {
       const title = document.getElementById('newAdTitle').value.trim();
       const desc = document.getElementById('newAdDesc').value.trim();
+      const videoInput = document.getElementById('newAdVideo').value.trim();
+
       if (title) document.getElementById('adTitle').textContent = title;
       if (desc) document.getElementById('adDesc').textContent = desc;
+
+      if (videoInput) {
+        const videoId = extractYouTubeId(videoInput);
+        if (videoId) {
+          document.getElementById('adVideoFrame').src =
+            `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0`;
+        } else {
+          alert('የYouTube ሊንኩ ትክክል አይደለም፤ እባክዎ ትክክለኛ YouTube ሊንክ ወይም ID ያስገቡ።');
+          return;
+        }
+      }
+
       alert('ማስታወቂያው ተዘምኗል!');
     }
 
